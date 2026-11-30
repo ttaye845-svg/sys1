@@ -37,7 +37,7 @@ public class BookRule {
     public boolean isTitleOk(Book book) {
         try {
             String[] separatedTitle = book.title().split("");
-            return separatedTitle.length < 201 && !book.title().isEmpty() && !(book.title().equals(" "));
+            return separatedTitle.length < 201 && !book.title().isEmpty() && !(book.title().isBlank());
         } catch (IllegalArgumentException | NullPointerException e) {
             System.out.println("むり");
             return false;
@@ -45,7 +45,12 @@ public class BookRule {
     }
 
     public boolean isAuthorOk(Book book) {
-        return !book.author().isEmpty();
+        try {
+            return !book.author().isEmpty();
+        } catch (IllegalArgumentException | NullPointerException e) {
+            System.out.println("むり");
+            return false;
+        }
     }
 
     public boolean isTotalCopiesOk(Book book) {

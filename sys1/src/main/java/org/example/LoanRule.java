@@ -11,7 +11,10 @@ public class LoanRule {
     }
 
     public boolean isDueDateAndReturnDateAfterLoanDate(Loan loan) {
-        return loan.loanDate().isBefore(loan.dueDate()) && loan.returnDate().isBefore(loan.dueDate());
+        if (!(loan.returnDate() == null)) {
+            return loan.loanDate().isBefore(loan.dueDate()) && loan.loanDate().isBefore(loan.returnDate());
+        }
+        return false;
     }
 
 //    public boolean isExtended(Loan loan) {
