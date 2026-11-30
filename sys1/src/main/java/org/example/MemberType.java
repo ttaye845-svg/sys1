@@ -1,17 +1,24 @@
 package org.example;
 
 public enum MemberType {
-    REGULAR("一般"),
-    STUDENT("学生");
+    REGULAR(5, 14),
+    STUDENT(10, 21);
 
-    private final String memberType;
+    private final int bookingAmount;
+    private final int loanPeriod;
 
-    private MemberType(String memberType) {
-        this.memberType = memberType;
+    private MemberType(int bookingAmount, int loanPeriod) {
+
+        this.bookingAmount = bookingAmount;
+        this.loanPeriod = loanPeriod;
     }
 
-    public String getMemberType() {
-        return memberType;
+    public int getBookingAmount() {
+        return this.bookingAmount;
+    }
+
+    public int getLoanPeriod() {
+        return this.loanPeriod;
     }
 
 

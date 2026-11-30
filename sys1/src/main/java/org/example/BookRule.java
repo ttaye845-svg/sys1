@@ -1,16 +1,26 @@
 package org.example;
 
+import java.io.IOError;
+import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.regex.Pattern;
 
 public class BookRule {
 
     public boolean isIsbnOk(Book book) {
-        String[] separatedIsbn = book.isbn().split("");
-        for (String eachString : separatedIsbn) {
-            if (checkInteger(eachString)) {
-                return true;
+        try {
+            int count = 0;
+            String[] separatedIsbn = book.isbn().split("");
+            for (String eachString : separatedIsbn) {
+                if (checkInteger(eachString)) {
+                    count++;
+                }
             }
+
+            return count == 13 && book.isbn().length() == 13;
+
+        } catch (IllegalArgumentException | NullPointerException e) {
+            System.out.println("むり");
         }
         return false;
     }
@@ -25,8 +35,13 @@ public class BookRule {
     }
 
     public boolean isTitleOk(Book book) {
-        String[] separatedTitle = book.title().split("");
-        return separatedTitle.length < 201 && !book.title().isEmpty();
+        try {
+            String[] separatedTitle = book.title().split("");
+            return separatedTitle.length < 201 && !book.title().isEmpty() && !(book.title().equals(" "));
+        } catch (IllegalArgumentException | NullPointerException e) {
+            System.out.println("むり");
+            return false;
+        }
     }
 
     public boolean isAuthorOk(Book book) {
@@ -38,7 +53,16 @@ public class BookRule {
     }
 
     public boolean isPriceOK(Book book) {
-        return book.price().compareTo(BigDecimal.ZERO) > 0;
+        try {
+            return book.price().compareTo(BigDecimal.ZERO) > 0;
+        } catch (IllegalArgumentException | NullPointerException e) {
+            System.out.println("むり");
+        }
+        return false;
+    }
+
+    public boolean isBookOk(Book book) {
+        return isIsbnOk(book) && isAuthorOk(book) && isPriceOK(book) && isTitleOk(book) && isTotalCopiesOk(book);
     }
 
 
