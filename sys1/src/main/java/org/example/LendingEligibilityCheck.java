@@ -10,24 +10,31 @@ import java.util.Map;
 public class LendingEligibilityCheck {
 
     public boolean isMaxBookLoanOk(Member member, List<Loan> loans) {
-        return loans.size() < member.memberType().getBookingAmount();
+        List<Loan> memberLendBook = new ArrayList<>();
+        for (Loan memberLend : loans) {
+            if (memberLend.memberId().equals(member.memberID()) && memberLend.returnDate() == null) {
+               memberLendBook.add(memberLend);
+            }
+        }
+
+        return memberLendBook.size() < member.memberType().getBookingAmount();
     }
 
     public boolean isMaxLendingBookOk(Book book, List<Loan> loans) {
         int lendingBooks = 0;
         for (Loan loan : loans) {
-            if (loan.isbn().equals(book.isbn())) {
+            if (loan.isbn().equals(book.isbn()) && loan.returnDate() != null) {
                 lendingBooks++;
             }
         }
         return book.totalCopies() - lendingBooks >= 1;
     }
 
-    public boolean doesntReturnedBookNotExcist(Member member, List<Loan> loans) {
+    public boolean doesntReturnedBookNotExcistAndExtended(Member member, List<Loan> loans) {
         int count = 0;
 
         for(Loan loan : loans) {
-            if(loan.memberId().equals(member.memberID()) && loan.returnDate() == null) {
+            if(loan.memberId().equals(member.memberID()) && loan.returnDate() == null && loan.extended()) {
                 count++;
             }
         }
@@ -37,19 +44,12 @@ public class LendingEligibilityCheck {
     public boolean doesntLendSameBookSameMember(Member member, Book book, List<Loan> loans) {
         List<Loan> sameMemberSameBookLoan = new ArrayList<>();
         for(Loan loan : loans) {
-            if (member.memberID().equals(loan.memberId()) && book.isbn().equals(loan.isbn())) {
+            if (member.memberID().equals(loan.memberId()) && book.isbn().equals(loan.isbn()) && loan.returnDate() == null) {
                 sameMemberSameBookLoan.add(loan);
             }
         }
 
-        Map<LocalDate, Boolean> map = new HashMap<>();
-
-        for (Loan sameMemberSameBook : sameMemberSameBookLoan) {
-            if (map.containsKey(sameMemberSameBook.loanDate())) return false;
-
-            map.put(sameMemberSameBook.loanDate(), false);
-        }
-        return true;
+        return sameMemberSameBookLoan.isEmpty();
     }
 
     public LocalDate calculateDueDate(Member member, LocalDate loanDate)  {
@@ -66,7 +66,7 @@ public class LendingEligibilityCheck {
     }
 
     public boolean LendingEligibilityOk(Member member, Book book, List<Loan> loans) {
-        return doesntLendSameBookSameMember(member, book, loans) && doesntReturnedBookNotExcist(member, loans) && isMaxBookLoanOk(member, loans) && isMaxLendingBookOk(book, loans);
+        return doesntLendSameBookSameMember(member, book, loans) && doesntReturnedBookNotExcistAndExtended(member, loans) && isMaxBookLoanOk(member, loans) && isMaxLendingBookOk(book, loans);
     }
 
 
