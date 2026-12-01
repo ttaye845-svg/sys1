@@ -13,26 +13,25 @@ public class LendingEligibilityCheck {
         return loans.size() < member.memberType().getBookingAmount();
     }
 
-    public boolean isMaxLendingBookOk(Member member, Book book, List<Loan> loans) {
-        int maxBook = 0;
-        int doesntReturnedBook = 0;
+    public boolean isMaxLendingBookOk(Book book, List<Loan> loans) {
+        int lendingBooks = 0;
         for (Loan loan : loans) {
-            if (loan.isbn().equals(book.isbn()) && loan.memberId().equals(member.memberID())) {
-                maxBook++;
-                if (loan.returnDate() == null) {
-                    doesntReturnedBook++;
-                }
+            if (loan.isbn().equals(book.isbn())) {
+                lendingBooks++;
             }
         }
-        return maxBook - doesntReturnedBook >= 1;
+        return book.totalCopies() - lendingBooks >= 1;
     }
 
     public boolean doesntReturnedBookNotExcist(Member member, List<Loan> loans) {
+        int count = 0;
 
         for(Loan loan : loans) {
-            return !(loan.memberId().equals(member.memberID()) && loan.extended());
+            if(loan.memberId().equals(member.memberID()) && loan.returnDate() == null) {
+                count++;
+            }
         }
-        return false;
+        return count == 0;
     }
 
     public boolean doesntLendSameBookSameMember(Member member, Book book, List<Loan> loans) {
@@ -66,8 +65,8 @@ public class LendingEligibilityCheck {
         return false;
     }
 
-    public boolean LendingEligibilityOk(Member member, Book book, List<Loan> loans, LocalDate localDate) {
-        return isExtendedLending(member, book, loans, localDate) && doesntLendSameBookSameMember(member, book, loans) && doesntReturnedBookNotExcist(member, loans) && isMaxBookLoanOk(member, loans) && isMaxLendingBookOk(member, book, loans);
+    public boolean LendingEligibilityOk(Member member, Book book, List<Loan> loans) {
+        return doesntLendSameBookSameMember(member, book, loans) && doesntReturnedBookNotExcist(member, loans) && isMaxBookLoanOk(member, loans) && isMaxLendingBookOk(book, loans);
     }
 
 
