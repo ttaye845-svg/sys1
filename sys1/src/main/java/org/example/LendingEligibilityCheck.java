@@ -23,7 +23,7 @@ public class LendingEligibilityCheck {
     public boolean isMaxLendingBookOk(Book book, List<Loan> loans) {
         int lendingBooks = 0;
         for (Loan loan : loans) {
-            if (loan.isbn().equals(book.isbn()) && loan.returnDate() != null) {
+            if (loan.isbn().equals(book.isbn()) && loan.returnDate() == null) {
                 lendingBooks++;
             }
         }
@@ -34,7 +34,7 @@ public class LendingEligibilityCheck {
         int count = 0;
 
         for(Loan loan : loans) {
-            if(loan.memberId().equals(member.memberID()) && loan.returnDate() == null && loan.extended()) {
+            if(loan.memberId().equals(member.memberID()) && loan.returnDate() == null && loan.loanDate().plusDays(member.memberType().getLoanPeriod()).isAfter(loan.dueDate())) {
                 count++;
             }
         }
