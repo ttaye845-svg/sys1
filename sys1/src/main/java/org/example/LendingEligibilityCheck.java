@@ -30,11 +30,11 @@ public class LendingEligibilityCheck {
         return book.totalCopies() - lendingBooks >= 1;
     }
 
-    public boolean doesntReturnedBookNotExcistAndExtended(Member member, List<Loan> loans) {
+    public boolean doesntReturnedBookNotExcistAndExtended(Member member, List<Loan> loans, LocalDate localDate) {
         int count = 0;
 
         for(Loan loan : loans) {
-            if(loan.memberId().equals(member.memberID()) && loan.returnDate() == null && loan.loanDate().plusDays(member.memberType().getLoanPeriod()).isAfter(loan.dueDate())) {
+            if(loan.memberId().equals(member.memberID()) && loan.returnDate() == null && localDate.isAfter(loan.dueDate())) {
                 count++;
             }
         }
@@ -59,14 +59,15 @@ public class LendingEligibilityCheck {
     public boolean isExtendedLending(Member member, Book book, List<Loan> loans, LocalDate today) {
         for (Loan loan : loans) {
             if (loan.isbn().equals(book.isbn()) && loan.memberId().equals(member.memberID())) {
-               return today.isAfter(loan.dueDate());
+                return today.isAfter(loan.dueDate());
             }
         }
         return false;
     }
 
-    public boolean LendingEligibilityOk(Member member, Book book, List<Loan> loans) {
-        return doesntLendSameBookSameMember(member, book, loans) && doesntReturnedBookNotExcistAndExtended(member, loans) && isMaxBookLoanOk(member, loans) && isMaxLendingBookOk(book, loans);
+
+    public boolean LendingEligibilityOk(Member member, Book book, List<Loan> loans, LocalDate localDate) {
+        return doesntLendSameBookSameMember(member, book, loans) && doesntReturnedBookNotExcistAndExtended(member, loans, localDate) && isMaxBookLoanOk(member, loans) && isMaxLendingBookOk(book, loans);
     }
 
 
