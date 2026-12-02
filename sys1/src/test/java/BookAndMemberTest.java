@@ -1,18 +1,31 @@
 import org.example.*;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import java.math.BigDecimal;
 
+import static java.beans.Beans.isInstanceOf;
+import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class BookAndMemberTest {
 
-    @Test
-    public void ISBNNullTest() {
-        BookRule bookRule = new BookRule();
-        Book book = new Book(null, "title", "takuya", 3, BigDecimal.valueOf(2));
-
-        assertFalse(bookRule.isBookOk(book));
+    @ParameterizedTest
+    @CsvSource({"null, title, takuya, 3, 2",
+                "1212121212, title, takuya, 3, 2",
+                "1231231231231212, title, takuya, 3, 2",
+                "asasaasasasaasa, title, takuya, 3, 2"
+                })
+    public void ISBNNullTest(String isbn, String title, String takuya, int totalcopies, BigDecimal price) {
+        assertThatThrownBy(() -> new Book(isbn, title, takuya, totalcopies, price))
+                .isInstanceOf(IllegalArgumentException.class);
+//        BookRule bookRule = new BookRule();
+//        Book book = new Book(null, "title", "takuya", 3, BigDecimal.valueOf(2));
+//
+//        assertFalse(book);
+//
+//        assertThatThrownBy()
     }
 
     @Test
