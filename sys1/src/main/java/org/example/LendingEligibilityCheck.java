@@ -56,14 +56,14 @@ public class LendingEligibilityCheck {
         return loanDate.plusDays(member.memberType().getLoanPeriod());
     }
 
-    public boolean isExtendedLending(Member member, Book book, List<Loan> loans, LocalDate today) {
-        for (Loan loan : loans) {
-            if (loan.isbn().equals(book.isbn()) && loan.memberId().equals(member.memberID())) {
-                return today.isAfter(loan.dueDate());
-            }
-        }
-        return false;
-    }
+//    public boolean isExtendedLending(Member member, Book book, List<Loan> loans, LocalDate today) {
+//        for (Loan loan : loans) {
+//            if (loan.isbn().equals(book.isbn()) && loan.memberId().equals(member.memberID())) {
+//                return today.isAfter(loan.dueDate());
+//            }
+//        }
+//        return false;
+//    }
 
 
     public boolean LendingEligibilityOk(Member member, Book book, List<Loan> loans, LocalDate localDate) {
