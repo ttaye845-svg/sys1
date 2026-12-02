@@ -22,6 +22,7 @@ public class LendingEligibilityTest {
 
         List<Loan> loans = new ArrayList<>();
 
+        AllRuleOk allRuleOk = new AllRuleOk();
         LendingEligibilityCheck checks = new LendingEligibilityCheck();
         Loan loan1 = new Loan("M1234", "M0001", book1.isbn(), LocalDate.of(2020,12,12), checks.calculateDueDate(member, LocalDate.of(2020,12,12)), null, false);
         Loan loan2 = new Loan("M1235", "M0001", book2.isbn(), LocalDate.of(2020,12,12), checks.calculateDueDate(member, LocalDate.of(2020,12,12)), null, false);
@@ -35,7 +36,7 @@ public class LendingEligibilityTest {
 
         //assertTrue(checks.isMaxBookLoanOk(member, loans));
         //assertTrue(checks.isMaxLendingBookOk(book5, loans));
-        assertTrue(checks.doesntReturnedBookNotExcistAndExtended(member, loans, LocalDate.of(2020, 12, 23)));
+        assertTrue(allRuleOk.AllRuleOk(member, book5, loans, LocalDate.of(2020, 12, 23)));
         //assertTrue(checks.doesntLendSameBookSameMember(member, book5, loans));
         //assertTrue(checks.LendingEligibilityOk(member, book5, loans, LocalDate.now()));
     }
